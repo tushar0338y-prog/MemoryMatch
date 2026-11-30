@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryMatch - Card Matching Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <i class="fas fa-clone"></i>
+                <h1>MemoryMatch</h1>
+            </div>
+            <button id="soundToggle" class="icon-btn" title="Toggle sound"><i class="fas fa-volume-up"></i></button>
+        </header>
+
+        <section id="startScreen" class="screen active">
+            <div class="start-hero">
+                <h2>Test Your Memory</h2>
+                <p>Flip the cards and match all pairs before the clock runs out</p>
+            </div>
+            <div class="difficulty-grid">
+                <button class="diff-btn" data-diff="easy">
+                    <span class="diff-icon">🌱</span>
+                    <strong>Easy</strong>
+                    <small>4 &times; 3 &bull; No timer</small>
+                </button>
+                <button class="diff-btn" data-diff="medium">
+                    <span class="diff-icon">🔥</span>
+                    <strong>Medium</strong>
+                    <small>4 &times; 4 &bull; 90 sec</small>
+                </button>
+                <button class="diff-btn active" data-diff="hard">
+                    <span class="diff-icon">💀</span>
+                    <strong>Hard</strong>
+                    <small>6 &times; 4 &bull; 75 sec</small>
+                </button>
+            </div>
+            <div class="best-scores">
+                <h3><i class="fas fa-trophy"></i> Best Times</h3>
+                <div id="bestList" class="best-list"></div>
+            </div>
+            <button id="startBtn" class="start-btn"><i class="fas fa-play"></i> Start Game</button>
+        </section>
+
+        <section id="gameScreen" class="screen">
+            <div class="hud">
+                <div class="hud-item">
+                    <i class="fas fa-clock"></i>
+                    <div><span class="hud-label">Time</span><span class="hud-value" id="timeDisplay">00:00</span></div>
+                </div>
+                <div class="hud-item">
+                    <i class="fas fa-hand-pointer"></i>
+                    <div><span class="hud-label">Moves</span><span class="hud-value" id="movesDisplay">0</span></div>
+                </div>
+                <div class="hud-item">
+                    <i class="fas fa-bullseye"></i>
+                    <div><span class="hud-label">Pairs</span><span class="hud-value" id="pairsDisplay">0/0</span></div>
+                </div>
+                <div class="hud-item">
+                    <i class="fas fa-star"></i>
+                    <div><span class="hud-label">Accuracy</span><span class="hud-value" id="accDisplay">100%</span></div>
+                </div>
+            </div>
+
+            <div class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
+
+            <div class="board-wrap">
+                <div id="board" class="board"></div>
+            </div>
+
+            <div class="game-actions">
+                <button id="hintBtn" class="tool-btn"><i class="fas fa-lightbulb"></i> Hint (3)</button>
+                <button id="restartBtn" class="tool-btn"><i class="fas fa-redo"></i> Restart</button>
+                <button id="quitBtn" class="tool-btn"><i class="fas fa-home"></i> Menu</button>
+            </div>
+        </section>
+
+        <section id="resultScreen" class="screen">
+            <div class="result-card">
+                <div class="result-emoji" id="resultEmoji">🎉</div>
+                <h2 id="resultTitle">You Win!</h2>
+                <p id="resultSub" class="result-sub"></p>
+                <div class="result-stats">
+                    <div class="rs"><span id="rTime">00:00</span><small>Time</small></div>
+                    <div class="rs"><span id="rMoves">0</span><small>Moves</small></div>
+                    <div class="rs"><span id="rAcc">100%</span><small>Accuracy</small></div>
+                    <div class="rs"><span id="rRating">A</span><small>Rating</small></div>
+                </div>
+                <div id="newBest" class="new-best hidden"><i class="fas fa-star"></i> New Best Time!</div>
+                <div class="result-actions">
+                    <button id="againBtn" class="start-btn"><i class="fas fa-redo"></i> Play Again</button>
+                    <button id="menuBtn" class="tool-btn"><i class="fas fa-home"></i> Change Mode</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
